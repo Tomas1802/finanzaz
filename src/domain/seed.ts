@@ -20,7 +20,7 @@ export function createSeedState(): AppState {
     { id: 'transporte', name: 'Transporte', planned: 45, icon: '🚌', color: '#14b8a6' },
     { id: 'deuda-andres', name: 'Deuda Tío Andres', planned: 1000, icon: '💳', color: '#ef4444', locked: true },
     { id: 'dinero-sara', name: 'Dinero Sara', planned: 850, icon: '🔒', color: '#64748b', locked: true },
-    { id: 'ahorro-mario', name: 'Ahorro Mario', planned: 400, icon: '🐷', color: '#db2777', locked: true },
+    { id: 'ahorro-mario', name: 'Ahorro Mario', planned: 400, icon: '🐷', color: '#db2777' },
     { id: 'ahorro-celular', name: 'Ahorro celular', planned: 288, icon: '📲', color: '#0891b2', locked: true },
     { id: 'ocio', name: 'Ocio', planned: 691, icon: '🎉', color: '#a855f7', free: true },
   ];

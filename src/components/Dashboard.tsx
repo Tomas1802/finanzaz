@@ -10,9 +10,9 @@ import { money } from '../domain/money';
 import { EnvelopeCard } from './EnvelopeCard';
 import { TransactionList } from './TransactionList';
 import { Modal } from './Modal';
-import { ExpenseForm } from './forms';
+import { ExpenseForm, IncomeForm } from './forms';
 
-type Sheet = 'expense' | null;
+type Sheet = 'expense' | 'income' | null;
 
 export function Dashboard() {
   const { state } = useStore();
@@ -52,6 +52,9 @@ export function Dashboard() {
         <button className="action primary" onClick={() => openExpense()}>
           ＋ Registrar gasto
         </button>
+        <button className="action" onClick={() => setSheet('income')}>
+          💰 Registrar ingreso
+        </button>
       </div>
 
       <section>
@@ -72,6 +75,11 @@ export function Dashboard() {
       {sheet === 'expense' && (
         <Modal title="Registrar gasto" onClose={() => setSheet(null)}>
           <ExpenseForm onDone={() => setSheet(null)} initialCategoryId={expenseCategory} />
+        </Modal>
+      )}
+      {sheet === 'income' && (
+        <Modal title="Registrar ingreso" onClose={() => setSheet(null)}>
+          <IncomeForm onDone={() => setSheet(null)} />
         </Modal>
       )}
     </div>

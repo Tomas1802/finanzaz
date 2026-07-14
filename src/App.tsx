@@ -1,14 +1,12 @@
 import { useState } from 'react';
 import { useStore } from './state/store';
 import { Dashboard } from './components/Dashboard';
-import { WeeklyView } from './components/WeeklyView';
 import { SettingsView } from './components/SettingsView';
 
-type Tab = 'inicio' | 'semanas' | 'ajustes';
+type Tab = 'inicio' | 'ajustes';
 
 const TABS: { id: Tab; icon: string; label: string }[] = [
   { id: 'inicio', icon: '🏠', label: 'Inicio' },
-  { id: 'semanas', icon: '📅', label: 'Semanas' },
   { id: 'ajustes', icon: '⚙️', label: 'Ajustes' },
 ];
 
@@ -28,7 +26,6 @@ export default function App() {
 
       <main className="app-main">
         {tab === 'inicio' && <Dashboard />}
-        {tab === 'semanas' && <WeeklyView />}
         {tab === 'ajustes' && <SettingsView />}
       </main>
 
