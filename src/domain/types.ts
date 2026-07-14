@@ -28,6 +28,10 @@ export interface Category {
   icon: string;
   color: string;
   isSavings?: boolean;
+  /** Planned amount is fixed and cannot be edited in Ajustes. */
+  locked?: boolean;
+  /** The "free money" pocket: shown as dinero libre, not as a sobre. */
+  free?: boolean;
 }
 
 export interface Goal {

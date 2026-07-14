@@ -47,7 +47,9 @@ export function totalBalance(state: AppState): number {
 
 export function allocatedTotal(state: AppState): number {
   return round2(
-    categoryViews(state).reduce((sum, v) => sum + v.allocated, 0),
+    categoryViews(state)
+      .filter((v) => !v.category.free)
+      .reduce((sum, v) => sum + v.allocated, 0),
   );
 }
 

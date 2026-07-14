@@ -111,11 +111,12 @@ export function SettingsView() {
         <p className="tip">Cuánto reservar por categoría en cada ciclo.</p>
         {state.categories.map((c) => (
           <label className="field row" key={c.id}>
-            <span>{c.icon} {c.name}</span>
+            <span>{c.icon} {c.name}{c.locked ? ' 🔒' : ''}</span>
             <input
               type="number"
               step="1"
               value={c.planned}
+              disabled={c.locked}
               onChange={(e) =>
                 dispatch({ type: 'SET_PLANNED', categoryId: c.id, planned: parseAmount(e.target.value) || 0 })
               }

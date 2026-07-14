@@ -55,9 +55,9 @@ export function ExpenseForm({
   initialCategoryId?: string;
 }) {
   const { state, dispatch } = useStore();
-  const views = categoryViews(state);
+  const views = categoryViews(state).filter((v) => !v.category.locked);
   const [categoryId, setCategoryId] = useState(
-    initialCategoryId ?? state.categories[0]?.id ?? '',
+    initialCategoryId ?? views[0]?.category.id ?? '',
   );
   const [amount, setAmount] = useState('');
   const [date, setDate] = useState(today());

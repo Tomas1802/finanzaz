@@ -1,7 +1,7 @@
 import { get, set, del } from 'idb-keyval';
 import type { AppState } from '../domain/types';
 
-const KEY = 'finanzaz-state-v1';
+const KEY = 'finanzaz-state-v7';
 
 export async function loadState(): Promise<AppState | undefined> {
   try {
